@@ -13,8 +13,6 @@ from matplotlib.lines import TICKLEFT, TICKRIGHT, Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.transforms import Affine2D
 
-from six.moves import xrange, zip
-
 
 def plot_day_summary_oclh(ax, quotes, ticksize=3,
                           colorup='k', colordown='r'):
@@ -445,7 +443,7 @@ def plot_day_summary2_ohlc(ax, opens, highs, lows, closes, ticksize=4,
     _check_input(opens, highs, lows, closes)
 
     rangeSegments = [((i, low), (i, high)) for i, low, high in
-                     zip(xrange(len(lows)), lows, highs) if low != -1]
+                     zip(range(len(lows)), lows, highs) if low != -1]
 
     # the ticks will be from ticksize to 0 in points at the origin and
     # we'll translate these to the i, close location
@@ -456,10 +454,10 @@ def plot_day_summary2_ohlc(ax, opens, highs, lows, closes, ticksize=4,
     closeSegments = [((0, 0), (ticksize, 0))]
 
     offsetsOpen = [(i, open) for i, open in
-                   zip(xrange(len(opens)), opens) if open != -1]
+                   zip(range(len(opens)), opens) if open != -1]
 
     offsetsClose = [(i, close) for i, close in
-                    zip(xrange(len(closes)), closes) if close != -1]
+                    zip(range(len(closes)), closes) if close != -1]
 
     scale = ax.figure.dpi * (1.0 / 72.0)
 
@@ -596,11 +594,11 @@ def candlestick2_ohlc(ax, opens, highs, lows, closes, width=4,
                  (i - delta, close),
                  (i + delta, close),
                  (i + delta, open))
-                for i, open, close in zip(xrange(len(opens)), opens, closes)
+                for i, open, close in zip(range(len(opens)), opens, closes)
                 if open != -1 and close != -1]
 
     rangeSegments = [((i, low), (i, high))
-                     for i, low, high in zip(xrange(len(lows)), lows, highs)
+                     for i, low, high in zip(range(len(lows)), lows, highs)
                      if low != -1]
 
     colorup = mcolors.to_rgba(colorup, alpha)
