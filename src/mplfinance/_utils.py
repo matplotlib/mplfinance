@@ -19,8 +19,6 @@ from mplfinance._arg_validators import _xlim_validator, _is_datelike
 from mplfinance._styles         import _get_mpfstyle
 from mplfinance._helpers        import _mpf_to_rgba
 
-from six.moves import zip
-
 def _check_input(opens, closes, highs, lows):
     """Checks that *opens*, *highs*, *lows* and *closes* have the same length.
     NOTE: this code assumes if any value open, high, low, close is
