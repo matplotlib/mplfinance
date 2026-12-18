@@ -228,12 +228,12 @@ def _date_to_iloc(dtseries,date):
     '''
     d1s = dtseries.loc[date:]
     if len(d1s) < 1:
-        sdtrange = str(dtseries[0])+' to '+str(dtseries[-1])
+        sdtrange = str(dtseries.iloc[0])+' to '+str(dtseries.iloc[-1])
         raise ValueError('User specified line date "'+str(date)+'" is beyond (greater than) range of plotted data ('+sdtrange+').')
     d1 = d1s.index[0]
     d2s = dtseries.loc[:date]
     if len(d2s) < 1:
-        sdtrange = str(dtseries[0])+' to '+str(dtseries[-1])
+        sdtrange = str(dtseries.iloc[0])+' to '+str(dtseries.iloc[-1])
         raise ValueError('User specified line date "'+str(date)+'" is before (less than) range of plotted data ('+sdtrange+').')
     d2 = dtseries.loc[:date].index[-1]
     # If there are duplicate dates in the series, for example in a renko plot
